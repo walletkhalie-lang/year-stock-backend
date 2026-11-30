@@ -219,7 +219,7 @@ const handleRequest = async (req, res) => {
   if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
 
   const url = new URL(req.url, 'http://localhost');
-  const path = url.pathname;
+  const path = url.searchParams.get('path') || url.pathname;
   const body = (req.method === 'POST' || req.method === 'PATCH') ? await readBody(req) : {};
   try {
     // ----- health -----
