@@ -6,6 +6,15 @@
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index.mjs?path=/$1" }
+    { "source": "/((?!api/).*)", "destination": "/api/index.mjs?path=/$1" }
   ]
 }
+
+
+
+
+
+
+
+
+
